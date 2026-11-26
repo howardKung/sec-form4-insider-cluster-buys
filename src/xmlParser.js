@@ -341,12 +341,19 @@ export function parseForm4Xml(rawXml, metadata = {}) {
     officerTitle,
   });
 
-  const signalConviction = computeSignalConviction({
-    totalPurchaseValueUsd: roundedTotalValueUsd,
-    isOfficer,
-    officerTitle,
-    isClusterBuy,
-  });
+  const isBrkA = ticker === 'BRK.A' || ticker === 'BRKA';
+  const filerPriceAnomalyFlag = Boolean(
+    (!isBrkA && weightedAvgPriceUsd > 15_000) || roundedTotalValueUsd > 5_000_000_000
+  );
+
+  const signalConviction = filerPriceAnomalyFlag
+    ? 'STANDARD'
+    : computeSignalConviction({
+        totalPurchaseValueUsd: roundedTotalValueUsd,
+        isOfficer,
+        officerTitle,
+        isClusterBuy,
+      });
 
   const record = {
     ticker,
@@ -374,6 +381,7 @@ export function parseForm4Xml(rawXml, metadata = {}) {
     isAff10b5OnePlan: aff10b5One,
     isClusterBuy,
     clusterInsiderCount: Math.max(1, ownerCiks.length),
+    filerPriceAnomalyFlag,
     signalConviction,
     accessionNumber: accessionNumber || null,
     secFilingUrl: secFilingUrl || null,

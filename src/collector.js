@@ -80,12 +80,14 @@ export function enrichClusterBuySignals(records) {
       : false;
     const isClusterBuy = Boolean(rec.isClusterBuy || isCrossFilingCluster);
 
-    const signalConviction = computeSignalConviction({
-      totalPurchaseValueUsd: rec.totalPurchaseValueUsd,
-      isOfficer: rec.isOfficer,
-      officerTitle: rec.officerTitle,
-      isClusterBuy,
-    });
+    const signalConviction = rec.filerPriceAnomalyFlag
+      ? 'STANDARD'
+      : computeSignalConviction({
+          totalPurchaseValueUsd: rec.totalPurchaseValueUsd,
+          isOfficer: rec.isOfficer,
+          officerTitle: rec.officerTitle,
+          isClusterBuy,
+        });
 
     // Omit internal reportingOwnerCiks array from final dataset item while keeping count
     const { reportingOwnerCiks: _internalOwnerCiks, ...cleanRecord } = rec;
@@ -233,7 +235,9 @@ export async function collectInsiderClusterBuys(options = {}) {
   }
 
   const results = enrichClusterBuySignals(rawMatches).sort(
-    (a, b) => b.totalPurchaseValueUsd - a.totalPurchaseValueUsd
+    (a, b) =>
+      Number(Boolean(a.filerPriceAnomalyFlag)) - Number(Boolean(b.filerPriceAnomalyFlag)) ||
+      b.totalPurchaseValueUsd - a.totalPurchaseValueUsd
   );
 
   return {
