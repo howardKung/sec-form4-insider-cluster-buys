@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-form4-insider-cluster-buys",
+  "title": "SEC Form 4 Insider Cluster-Buy Radar — Open-Market Purchases API (Zero-PII)",
+  "description": "Detect high-conviction US public-company insider open-market purchases (SEC Form 4 Code 'P') directly from official SEC EDGAR XML filings. Filters out 90% of option exercises, RSU grants, tax withholdings, and sales, strips all private residential addresses, computes cluster-buy & C-suite conviction signals, and includes Zero-Charge Protection.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "sec-form4-insider-cluster-buys",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SEC Form 4 Insider Cluster-Buy Radar — Extract real open-market insider purchases (Code 'P') directly from official SEC EDGAR Form 4 XML filings with address stripping, cluster-buy detection, and Zero-Charge Protection.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/e2e.test.js",
+    "canary": "node test/e2e.test.js --canary"
+  },
+  "dependencies": {
+    "apify": "^3.4.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "apify",
+    "sec-edgar",
+    "form-4",
+    "insider-trading",
+    "cluster-buy",
+    "quant-finance",
+    "stock-signals",
+    "open-market-purchase",
+    "n8n",
+    "trading-bot",
+    "alpha-signals"
+  ],
+  "license": "MIT"
+}

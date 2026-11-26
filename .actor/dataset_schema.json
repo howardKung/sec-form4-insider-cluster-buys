@@ -1,0 +1,78 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "SEC Form 4 Insider Open-Market Buys (Code P)",
+      "transformation": {
+        "fields": [
+          "ticker",
+          "companyName",
+          "filingDate",
+          "roleSummary",
+          "sharesPurchased",
+          "weightedAvgPriceUsd",
+          "totalPurchaseValueUsd",
+          "postTransactionShares",
+          "isClusterBuy",
+          "signalConviction",
+          "secFilingUrl",
+          "charged"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ticker": {
+            "label": "Ticker",
+            "format": "text"
+          },
+          "companyName": {
+            "label": "Company",
+            "format": "text"
+          },
+          "filingDate": {
+            "label": "Filing Date",
+            "format": "text"
+          },
+          "roleSummary": {
+            "label": "Insider Role",
+            "format": "text"
+          },
+          "sharesPurchased": {
+            "label": "Shares Bought",
+            "format": "number"
+          },
+          "weightedAvgPriceUsd": {
+            "label": "Avg Price (USD)",
+            "format": "number"
+          },
+          "totalPurchaseValueUsd": {
+            "label": "Total Value (USD)",
+            "format": "number"
+          },
+          "postTransactionShares": {
+            "label": "Post-Tx Shares",
+            "format": "number"
+          },
+          "isClusterBuy": {
+            "label": "Cluster Buy",
+            "format": "boolean"
+          },
+          "signalConviction": {
+            "label": "Conviction",
+            "format": "text"
+          },
+          "secFilingUrl": {
+            "label": "SEC Form 4 XML",
+            "format": "link"
+          },
+          "charged": {
+            "label": "Charged",
+            "format": "boolean"
+          }
+        }
+      }
+    }
+  }
+}
