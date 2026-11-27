@@ -1,0 +1,256 @@
+{
+  "name": "SEC Form 4 Insider Cluster-Buy Radar -> Telegram / Slack / Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## SEC Form 4 Insider Cluster-Buy Real-Time Alert\n\nDetects high-conviction US public-company open-market insider purchases (**Code 'P' only**, stripping 90% RSU/option/sale noise) with **Zero Residential PII** and **Zero-Charge Protection**.\n\n**Setup (2 Minutes):**\n1. Set `APIFY_API_TOKEN`\n2. Set `TELEGRAM_BOT_TOKEN` & `TELEGRAM_CHAT_ID` (or `SLACK_WEBHOOK_URL`)\n3. Optionally filter specific stock `tickers` in the HTTP Request JSON body\n\nActor page: https://apify.com/howardkung/sec-form4-insider-cluster-buys",
+        "height": 280,
+        "width": 440,
+        "color": 7
+      },
+      "id": "note-form4-guide",
+      "name": "Workflow Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -380,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 18
+            }
+          ]
+        }
+      },
+      "id": "trigger-form4-daily",
+      "name": "Schedule: Post-Market 18:00 Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        140,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.apify.com/v2/acts/howardkung~sec-form4-insider-cluster-buys/run-sync-get-dataset-items?token={{ $env.APIFY_API_TOKEN }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"daysBack\": 2,\n  \"maxFilingsToScan\": 60,\n  \"minPurchaseValueUsd\": 50000,\n  \"tickers\": [],\n  \"onlyOfficersAndDirectors\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-run-form4-actor",
+      "name": "Apify: SEC Form 4 Insider Radar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-form4-conviction",
+              "leftValue": "={{ $json.signalConviction }}",
+              "rightValue": "HIGH",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cond-form4-cluster",
+              "leftValue": "={{ $json.isClusterBuy }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "if-form4-high-conviction",
+      "name": "IF: HIGH Conviction or Cluster Buy",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        660,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"{{ $env.TELEGRAM_CHAT_ID }}\",\n  \"text\": \"🚨 *SEC Form 4 Insider Buy Alert*\\nTicker: *\" + ($json.ticker || 'N/A') + \"* (\" + $json.companyName + \")\\nConviction: *\" + $json.signalConviction + \"* | Cluster Buy: \" + $json.isClusterBuy + \"\\nInsider: \" + $json.roleSummary + \"\\nBuy Value: $\" + ($json.totalPurchaseValueUsd || 0).toLocaleString() + \" @ $\" + $json.weightedAvgPriceUsd + \"\\nFiling: \" + $json.secFilingUrl,\n  \"parse_mode\": \"Markdown\"\n}",
+        "options": {
+          "ignoreResponseCode": true,
+          "timeout": 10000
+        }
+      },
+      "id": "telegram-notify-form4",
+      "name": "Notify Telegram: High-Conviction Buy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.GOOGLE_SHEET_ID || 'REPLACE_WITH_GOOGLE_SHEET_ID' }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "InsiderBuys"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ticker": "={{ $json.ticker }}",
+            "companyName": "={{ $json.companyName }}",
+            "signalConviction": "={{ $json.signalConviction }}",
+            "isClusterBuy": "={{ $json.isClusterBuy }}",
+            "roleSummary": "={{ $json.roleSummary }}",
+            "totalPurchaseValueUsd": "={{ $json.totalPurchaseValueUsd }}",
+            "weightedAvgPriceUsd": "={{ $json.weightedAvgPriceUsd }}",
+            "filingDate": "={{ $json.filingDate }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "sheets-log-form4",
+      "name": "Google Sheets: Log Insider Buys",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        940,
+        200
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "noop-form4-skip",
+      "name": "Skip Standard Single Buy",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        940,
+        360
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule: Post-Market 18:00 Scan": {
+      "main": [
+        [
+          {
+            "node": "Apify: SEC Form 4 Insider Radar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: SEC Form 4 Insider Radar": {
+      "main": [
+        [
+          {
+            "node": "IF: HIGH Conviction or Cluster Buy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF: HIGH Conviction or Cluster Buy": {
+      "main": [
+        [
+          {
+            "node": "Notify Telegram: High-Conviction Buy",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Google Sheets: Log Insider Buys",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skip Standard Single Buy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "Apify"
+    },
+    {
+      "name": "SEC Form 4"
+    },
+    {
+      "name": "Insider Trading"
+    }
+  ]
+}

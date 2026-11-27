@@ -86,3 +86,24 @@ Built specifically for **quant trading bots, AI equity research pipelines, n8n/M
 - **Data Source**: Public-domain US Federal filings via official SEC EDGAR (`efts.sec.gov` & `www.sec.gov/Archives/edgar/data`), fetching raw `.xml` filings directly (bypassing XSLT HTML views).
 - **Rate Limiting**: Built-in serialized token-bucket rate limiter strictly enforces `<= 4 req/sec` (well below SEC EDGAR's `10 req/sec` Fair Access cap) with compliant `User-Agent` headers and automatic exponential backoff on `429`/`5xx`.
 - **Privacy Guarantee**: All residential street addresses, cities, ZIP codes, and owner signatures are stripped at the raw XML layer prior to parsing and verified via recursive runtime assertions.
+
+---
+
+## ⚡ Ready-to-Import n8n Automation Workflow
+
+Receive post-market Telegram and Google Sheets alerts whenever CEOs, CFOs, or insider clusters buy stock on the open market (`Code P`):
+
+1. Download or copy [`examples/n8n-workflow.json`](./examples/n8n-workflow.json) from this repository.
+2. In **n8n**, click **Workflows → Import from File** (or paste the JSON directly onto the canvas).
+3. Set `APIFY_API_TOKEN`, `TELEGRAM_BOT_TOKEN`, and `TELEGRAM_CHAT_ID` (or Google Sheets credential) and activate!
+
+### 🔗 Complete `howardkung` Zero-PII Signal Suite (Cross-Actor Matrix)
+
+| Signal Engine | Best Used For | Apify Store | Ready n8n JSON |
+| :--- | :--- | :--- | :--- |
+| **SEC Form 4 Insider Cluster Buys** *(This Actor)* | Open-market C-suite stock purchases (`Code P` only) & cluster alerts | [Apify](https://apify.com/howardkung/sec-form4-insider-cluster-buys) | [`examples/n8n-workflow.json`](./examples/n8n-workflow.json) |
+| **US Startup Funding (SEC Form D)** | Newly funded US operating startups (pooled funds filtered out) | [Apify](https://apify.com/howardkung/sec-form-d-funding-signals) | [GitHub](https://github.com/howardKung/sec-form-d-funding-signals/blob/main/examples/n8n-workflow.json) |
+| **Multi-ATS Hiring Signals** | Open roles, 30d velocity & GTM buying signals across 8 ATS APIs | [Apify](https://apify.com/howardkung/multi-ats-hiring-signals) | [GitHub](https://github.com/howardKung/multi-ats-hiring-signals/blob/main/examples/n8n-workflow.json) |
+| **DNS, Email-Auth & Tech Stack** | MX/SPF/DMARC cold-email safety, Proofpoint/Mimecast & 85+ DNS tools | [Apify](https://apify.com/howardkung/domain-dns-tech-trust-signals) | [GitHub](https://github.com/howardKung/domain-dns-tech-trust-signals/blob/main/examples/n8n-workflow.json) |
+| **Shopify & WooCommerce Store Intel** | DTC platform, 30+ paid apps (Klaviyo, Recharge, Yotpo) & pricing | [Apify](https://apify.com/howardkung/ecommerce-store-app-intel) | [GitHub](https://github.com/howardKung/ecommerce-store-app-intel/blob/main/examples/n8n-workflow.json) |
+
