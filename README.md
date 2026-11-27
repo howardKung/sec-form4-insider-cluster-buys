@@ -107,3 +107,8 @@ Receive post-market Telegram and Google Sheets alerts whenever CEOs, CFOs, or in
 | **DNS, Email-Auth & Tech Stack** | MX/SPF/DMARC cold-email safety, Proofpoint/Mimecast & 85+ DNS tools | [Apify](https://apify.com/howardkung/domain-dns-tech-trust-signals) | [GitHub](https://github.com/howardKung/domain-dns-tech-trust-signals/blob/main/examples/n8n-workflow.json) |
 | **Shopify & WooCommerce Store Intel** | DTC platform, 30+ paid apps (Klaviyo, Recharge, Yotpo) & pricing | [Apify](https://apify.com/howardkung/ecommerce-store-app-intel) | [GitHub](https://github.com/howardKung/ecommerce-store-app-intel/blob/main/examples/n8n-workflow.json) |
 
+---
+
+### 🛡️ Stop Runaway n8n & LLM Bills — AgentGuard Pro Kit
+Running automated B2B / SEC enrichment pipelines in **n8n**? Protect your OpenAI/Anthropic budget with PostgreSQL atomic `FOR UPDATE` spend caps, exponential-backoff webhook DLQ recovery, and a **1-click White-Label Client ROI Dashboard**:
+👉 **[Get AgentGuard Pro Kit on Gumroad ($49 Solo / $89 Agency Unlimited) ↗](https://howardk1.gumroad.com/l/agentguard-pro-kit)** | **[Free n8n Starter Workflows ↗](https://github.com/howardKung/agentguard-kit)**
