@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## SEC Form 4 Insider Cluster-Buy Real-Time Alert\n\nDetects high-conviction US public-company open-market insider purchases (**Code 'P' only**, stripping 90% RSU/option/sale noise) with **Zero Residential PII** and **Zero-Charge Protection**.\n\n**Setup (2 Minutes):**\n1. Set `APIFY_API_TOKEN`\n2. Set `TELEGRAM_BOT_TOKEN` & `TELEGRAM_CHAT_ID` (or `SLACK_WEBHOOK_URL`)\n3. Optionally filter specific stock `tickers` in the HTTP Request JSON body\n\nActor page: https://apify.com/howardkung/sec-form4-insider-cluster-buys",
+        "content": "## SEC Form 4 Insider Cluster-Buy Real-Time Alert\n\nDetects high-conviction US public-company open-market insider purchases (**Code 'P' only**, stripping 90% RSU/option/sale noise) with **Zero Residential PII** and **Zero-Charge Protection**.\n\n**Setup (2 Minutes):**\n1. Set `APIFY_API_TOKEN`\n2. Set `TELEGRAM_BOT_TOKEN` & `TELEGRAM_CHAT_ID` (or `SLACK_WEBHOOK_URL`)\n3. Optionally filter specific stock `tickers` in the HTTP Request JSON body\n\nActor page: https://apify.com/howardkung/sec-form4-insider-cluster-buys-api-zero-pii",
         "height": 280,
         "width": 440,
         "color": 7
@@ -41,7 +41,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "=https://api.apify.com/v2/acts/howardkung~sec-form4-insider-cluster-buys/run-sync-get-dataset-items?token={{ $env.APIFY_API_TOKEN }}",
+        "url": "=https://api.apify.com/v2/acts/howardkung~sec-form4-insider-cluster-buys-api-zero-pii/run-sync-get-dataset-items?token={{ $env.APIFY_API_TOKEN }}",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
