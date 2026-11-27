@@ -23,7 +23,7 @@
     },
     "minPurchaseValueUsd": {
       "title": "Minimum Open-Market Purchase Value (USD)",
-      "type": "number",
+      "type": "integer",
       "description": "Minimum total open-market purchase value in USD (Code 'P' shares * price). Filters out micro-buys so you only pay for high-conviction skin-in-the-game signals.",
       "minimum": 0,
       "default": 25000,
